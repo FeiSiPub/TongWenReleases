@@ -89,6 +89,7 @@ class RetentionTests(unittest.TestCase):
         self.config = cleanup.load_config()
         # Match this fixed historical inventory, independently of current website releases.
         self.config["website_download_tags"] = ["v0.2.28", "v2.0.4"]
+        self.config["pinned_tags"] = ["v0.2.27", "v2.0.4"]
         self.api = FakeGitHub()
         self.parameters = copy.deepcopy(self.config["defaults"])
         self.origin = {"workflow": cleanup.WORKFLOW, "run_id": "123", "run_attempt": "1",
@@ -107,13 +108,21 @@ class RetentionTests(unittest.TestCase):
         return {item["release"]["tag_name"]: item for item in self.plan()["decisions"]}
 
     def test_website_v3_is_protected_but_never_a_cleanup_candidate(self):
-        self.config["website_download_tags"] = ["v3.0.0", "v0.2.28"]
+        self.config = cleanup.load_config()
+        for index, tag in enumerate(("v0.2.31", "v3.0.1"), 31):
+            self.api.releases[index] = raw_release(tag, index)
+            self.api.tags[tag] = dict(self.api.tags["v2.0.4"], name=tag)
         with self.assertRaises(cleanup.CleanupError):
             self.protection()
         self.api.releases[30] = raw_release("v3.0.0", 30)
         self.api.tags["v3.0.0"] = dict(self.api.tags["v2.0.4"], name="v3.0.0")
-        self.assertIn("website_download", self.protection()["tags"]["v3.0.0"])
+        self.assertIn("website_download", self.protection()["tags"]["v3.0.1"])
+        self.assertIn("manual_pin", self.protection()["tags"]["v3.0.0"])
+        self.assertEqual(self.rows()["v3.0.1"]["status"], "skip")
         self.assertEqual(self.rows()["v3.0.0"]["status"], "skip")
+        del self.api.tags["v3.0.1"]
+        with self.assertRaises(cleanup.CleanupError):
+            self.protection()
 
     def test_count_age_and_cap_intersection(self):
         rows = self.rows()

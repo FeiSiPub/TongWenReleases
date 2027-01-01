@@ -39,8 +39,8 @@ Draft、未知格式、重复 Tag 的 Release、缺少发布时间、缺 Tag、�
 以下保护优先于数量和年龄条件：
 
 - 每条产品线最新的正式版，以及 GitHub `/releases/latest`。
-- `config/ReleaseRetention.json` 的 `website_download_tags` 保护官网入口 `v3.0.0`、`v0.2.31`。3.x 只参与保护核验，始终排除在清理范围外。
-- 配置的 `pinned_tags` 保留历史原包 `v0.2.27` 和 `v2.0.4`。
+- `config/ReleaseRetention.json` 的 `website_download_tags` 保护官网入口 `v3.0.1`、`v0.2.31`。3.x 只参与保护核验，始终排除在清理范围外。
+- 配置的 `pinned_tags` 保留历史原包 `v0.2.27`、`v2.0.4` 和 `v3.0.0`。
 - 必需的线上策略包括 [同文 2 Preview](https://fscad.xyz/updates/tongwen/stable.json) 与
   [经典版](https://fscad.xyz/updates/tongwen/classic/stable.json)。两条策略的 `latest_version`、
   下载地址指向版本，以及非 `0.0.0` 的最低支持版本均受保护。经典版策略仅接受 0.2.x 的版本。

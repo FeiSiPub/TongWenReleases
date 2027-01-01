@@ -11,7 +11,7 @@
 
 ---
 
-**同文 3.0.0** 可在 AutoCAD 中翻译图纸文字，也可在 CAD 和 Studio 之间接续审校。译文写入独立图层，保留原文。标准功能永久免费，无需注册同文。
+**同文 3.0.1** 可在 AutoCAD 中翻译图纸文字，也可在 CAD 和 Studio 之间接续审校。译文写入独立图层，保留原文。标准功能免费，无需注册同文。**首次使用请入群领取授权码，默认每两个月免费续期一次。**
 
 [产品页](https://fscad.xyz/products/dwg-translator/) · [3.0 快速入门](https://fscad.xyz/products/dwg-translator/manual/getting-started/) · [问题反馈](https://github.com/FeiSiPub/TongWenReleases/issues)
 
@@ -19,20 +19,30 @@
 
 | 版本 | 发布日期（北京时间） | 主下载 | 备用下载 | 说明与校验文件 |
 | --- | --- | --- | --- | --- |
-| **同文 v3.0.0** | 2027-01-01 | [下载 MSI](https://tongwen-download.278848.xyz/releases/v3.0.0/TongWen_Installer_v3.0.0.msi) | [GitHub 下载](https://github.com/FeiSiPub/TongWenReleases/releases/download/v3.0.0/TongWen_Installer_v3.0.0.msi) | [v3.0.0](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.0) |
+| **同文 v3.0.1** | 2027-01-01 | [下载 MSI](https://tongwen-download.278848.xyz/releases/v3.0.1/TongWen_Installer_v3.0.1.msi) | [GitHub 下载](https://github.com/FeiSiPub/TongWenReleases/releases/download/v3.0.1/TongWen_Installer_v3.0.1.msi) | [v3.0.1](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.1) |
 | 经典版 v0.2.31（历史兼容） | 2026-11-21 | [下载 MSI](https://tongwen-download.278848.xyz/releases/v0.2.31/TongWen_Installer_v0.2.31.msi) | [GitHub 下载](https://github.com/FeiSiPub/TongWenReleases/releases/download/v0.2.31/TongWen_Installer_v0.2.31.msi) | [v0.2.31](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v0.2.31) |
 
 安装包没有发布者签名，Windows 可能显示“未知发布者”。请从上表下载，安装前用同版本的 `SHA256SUMS.txt` 核对文件摘要。
 
-本版已通过隔离环境的安装和本地服务启动检查。普通用户交互安装、真实 AutoCAD 图纸操作和在线翻译服务尚未实测。请先在图纸副本上试用。
+普通用户交互安装、真实 AutoCAD 图纸操作和在线翻译服务尚未实测。请先在图纸副本上试用。
 
-## 全新安装同文 3.0.0
+## 全新安装同文 3.0.1
 
 需要 64 位 Windows、x64 .NET 8 Desktop Runtime 和 AutoCAD 2019–2026。
 
-1. 保存图纸、备份工作区，关闭 AutoCAD、同文和工作台连接。**如已安装旧版或 3.0.0 测试包，请先卸载。** 本版不支持直接升级或迁移旧工作区。
+1. 保存图纸、备份工作区，关闭 AutoCAD、同文和工作台连接。**如已安装 3.0.0、其他旧版或测试包，请先卸载。** 本版不支持直接升级或迁移旧工作区。
 2. 运行 MSI，按向导完成安装。在 Studio 的“启动器”核对插件自动加载设置。
 3. 用 AutoCAD 打开已保存的图纸副本，输入 `TW_STATUS` 核对版本，再输入 `TW_SHOW_PANEL` 打开侧栏。离线帮助见安装目录中的 `resources/USER_GUIDE.html`。
+
+## 群授权与续期
+
+1. 在 AutoCAD 同文侧栏或翻译工作区顶部展开“群授权与续期”，也可在 Studio 左侧栏点“群授权与续期”。
+2. 用微信扫码添加好友，备注“同文 3.0 入群”，由管理员邀请入群。已入群可直接查看群公告。
+3. 只复制群公告中以 `TW3.` 开头的本期授权码这一行，粘贴后点“确认授权”，核对截止日。同一电脑、同一 Windows 用户的 CAD 插件和 Studio 共用授权，另一端可点“刷新状态”。
+
+默认每两个自然月一期，同期共用截止日（北京时间，含当天）。到期前 7 天会提醒，请在新码生效后再次确认授权。同文不会自动续期，重复输入不叠加。到期后仍可查阅、备份已有数据，已开始的任务可继续收尾。
+
+群授权与翻译服务的 API Key、外部 AI 读取授权和赞赏相互独立。经典版授权码不能用于同文 3.0.1。
 
 ## 第一次翻译
 
@@ -41,7 +51,7 @@
 
 ## 历史版本
 
-经典版 v0.2.31 的第 2 批群授权码有效至 2027-01-20（北京时间，含当天）。同文 3.0 无需群授权码。
+[同文 v3.0.0 原包](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.0) 于 2027-01-01 发布，仍无需群授权码。经典版 v0.2.31 的第 2 批群授权码有效至 2027-01-20（北京时间，含当天）。
 
 [同文 2 Preview v2.0.4 原包](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v2.0.4) · [2.x 历史帮助](https://fscad.xyz/products/dwg-translator/docs/getting-started/) · [1.x 历史说明](https://github.com/FsDiG/TongWen/tree/v1) · [全部发行版本](https://github.com/FeiSiPub/TongWenReleases/releases) · [发行记录与校验](docs/ReleaseLifecycle.md)
 
