@@ -22,19 +22,23 @@ GitHub 自动生成的 Source code 压缩包仅包含分发仓库快照。安装
 
 | 版本 | 用途 | MSI 大小 | SHA256 |
 | --- | --- | --- | --- |
-| [v3.0.1](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.1) | 同文，推荐下载 | 168,079,829 bytes | `5f6baf4f62f9369fec46f91fdf10e8cdca7dc1023ff7ab7fc968abee8c52b493` |
+| [v3.0.2](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.2) | 同文，推荐下载 | 43,208,956 bytes | `0721badef216e1849eaa120631962e68f7e3b011c32c5b02432d87ffae1703d1` |
+| [v3.0.1](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.1) | 同文，官网在用 | 168,079,829 bytes | `5f6baf4f62f9369fec46f91fdf10e8cdca7dc1023ff7ab7fc968abee8c52b493` |
 | [v3.0.0](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.0) | 同文，历史原包 | 167,571,925 bytes | `2b7f723719cd91cd8a1e32966fbe0a1431d55b4dc70d6fff9536677af4b300b3` |
 | [v0.2.31](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v0.2.31) | 经典版，历史兼容入口 | 24,244,912 bytes | `fc1778616ee1caab01bd0b556b9fbd029b7016e1f0c898a1ec7478bb71e1f78d` |
 | [v2.0.4](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v2.0.4) | 同文 2 Preview，历史原包 | 163,717,440 bytes | `eb7d87798b89ef88259818f0b98236aedef57a5a3f462ec86fa6f5fea4a7a9c5` |
+
+同文 3.0.2 的[候选运行 53162103939](https://github.com/FsDiG/TongWen/actions/runs/53162103939)对应源码提交 `81eb5da651a1ac8ae49e7377b86808a1a43cac97`，
+[正式发布 53163324497](https://github.com/FsDiG/TongWen/actions/runs/53163324497)原样发布通过隔离安装验收的同一份 MSI。精简包保留四代插件，移除散线识别运行包和 AutoCAD 自带程序集。3.0.1 当期群码继续有效，原截止日不变。普通用户交互安装、实机 CAD 与在线翻译服务未验证。
 
 同文 3.0.1 的[候选运行 53154429080](https://github.com/FsDiG/TongWen/actions/runs/53154429080)对应源码提交 `3a69d026c47cdc3a7071d12ec1432b7a3fed402a`，
 [正式发布](https://github.com/FsDiG/TongWen/actions/runs/53156380606)复用原件。普通测试 2,193 项通过、0 失败、6 项跳过。
 隔离 Windows 新装、LocalHost 握手和首次未授权、修复及卸载通过。另在隔离目录用同一 MSI 随包程序验证首期群码和重复输入不叠加。
 普通用户交互安装、真实 CAD 图纸与 GUI、微信扫码入群、Studio 接续及在线翻译服务尚未验证。
 
-同文 3.0.1 的安装包名为 `TongWen_Installer_v3.0.1.msi`。首次使用需入群免费领取同文 3.0 授权码，默认每两个自然月一期，同期共用截止日（北京时间，含当天）。到期前 7 天提醒，续期需输入新的有效授权码。完整授权码不随安装包、校验文件或公开说明分发。
+同文 3.0.2 的安装包名为 `TongWen_Installer_v3.0.2.msi`。首次使用需入群免费领取同文 3.0 授权码，默认每两个自然月一期，同期共用截止日（北京时间，含当天）。到期前 7 天提醒，续期需输入新的有效授权码。完整授权码不随安装包、校验文件或公开说明分发。
 
-**仅支持全新安装。** 先备份图纸和工作区，关闭相关程序，卸载 3.0.0、其他旧版或测试包。本版不支持直接升级或迁移旧工作区。
+**仅支持全新安装。** 先备份图纸和工作区，关闭相关程序，卸载 3.0.1、3.0.0、其他旧版或测试包。本版不支持直接升级或迁移旧工作区。
 
 [产品页](https://fscad.xyz/products/dwg-translator/)主推同文 3.0.1，保留经典版 0.2.31 历史兼容下载。
 两个入口均指定完整版本号，提供 R2 主下载和 GitHub 备用。发布日期按公开 Release 的北京时间显示。
@@ -142,7 +146,7 @@ Beta、Draft、Pre-release 不推进 stable 策略。
 ## 核对与维护
 
 ```powershell
-Get-FileHash .\TongWen_Installer_v3.0.1.msi -Algorithm SHA256
+Get-FileHash .\TongWen_Installer_v3.0.2.msi -Algorithm SHA256
 ```
 
 - 每个镜像 Tag 恰好有一份对应版本 MSI 和一份 SHA256SUMS.txt。
