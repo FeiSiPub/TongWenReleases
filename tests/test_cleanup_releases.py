@@ -106,6 +106,15 @@ class RetentionTests(unittest.TestCase):
     def rows(self):
         return {item["release"]["tag_name"]: item for item in self.plan()["decisions"]}
 
+    def test_website_v3_is_protected_but_never_a_cleanup_candidate(self):
+        self.config["website_download_tags"] = ["v3.0.0", "v0.2.28"]
+        with self.assertRaises(cleanup.CleanupError):
+            self.protection()
+        self.api.releases[30] = raw_release("v3.0.0", 30)
+        self.api.tags["v3.0.0"] = dict(self.api.tags["v2.0.4"], name="v3.0.0")
+        self.assertIn("website_download", self.protection()["tags"]["v3.0.0"])
+        self.assertEqual(self.rows()["v3.0.0"]["status"], "skip")
+
     def test_count_age_and_cap_intersection(self):
         rows = self.rows()
         self.assertEqual([rows[f"v0.2.{number}"]["status"] for number in (26, 27, 28)], ["retain"] * 3)

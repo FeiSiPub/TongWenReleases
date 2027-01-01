@@ -14,29 +14,33 @@
 candidate 的 run ID、source commit、版本、大小、SHA256 和保护凭证，再原样发布该 MSI。
 已验收的候选不重建、不重新保护；符号、PDB、Reactor 映射和凭据不进入公开资产。
 
-同文 2 的源 Release 与公开镜像当前标题固定为 `同文 2 Preview vX.Y.Z`，与 Tag 一致；旧版标题保留。
-当前/最新状态使用 GitHub
-Latest/Pre-release 标记，功能主题与范围写入 Release Notes，不能放入会随时间失真的标题。
-公开说明置顶 R2 主下载、GitHub 备用下载，并附 SHA256SUMS.txt 核对说明与源码 Release 回链；GitHub
-自动生成的 Source code 压缩包是本分发仓库的快照，不是用户安装包。
+同文 3.x 的源码 Release 与公开镜像标题均使用 `同文 vX.Y.Z`。同文 2 Preview 和经典版保留原有标题、Tag 和安装包。
+公开说明置顶 R2 主下载、GitHub 备用下载，并附 `SHA256SUMS.txt` 核对说明与源码 Release 回链。
+GitHub 自动生成的 Source code 压缩包仅包含分发仓库快照。安装请下载 MSI。
 
-同文 2 长期显示 Preview；实际使用稳定一段时间后，产品负责人另行决定正式定位。
-Preview 不改变数字版本、Tag、MSI 名称或 GitHub 技术分类，也不能由自动化通过自动晋级。
-经典版持续维护 0.2.x 系列，当前为 0.2.31，日常翻译推荐使用。历史 0.2.27 另行保留原包供回退。
+## 下载版本与原包摘要
 
-## 当前双下载入口
-
-| 版本 | 角色 | MSI 大小 | SHA256 |
+| 版本 | 用途 | MSI 大小 | SHA256 |
 | --- | --- | --- | --- |
-| [v0.2.31](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v0.2.31) | 当前同文经典版，日常翻译推荐 | 24,244,912 bytes | `fc1778616ee1caab01bd0b556b9fbd029b7016e1f0c898a1ec7478bb71e1f78d` |
-| [v2.0.4](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v2.0.4) | 当前同文2.0 Preview | 163,717,440 bytes | `eb7d87798b89ef88259818f0b98236aedef57a5a3f462ec86fa6f5fea4a7a9c5` |
+| [v3.0.0](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v3.0.0) | 同文，推荐下载 | 167,571,925 bytes | `2b7f723719cd91cd8a1e32966fbe0a1431d55b4dc70d6fff9536677af4b300b3` |
+| [v0.2.31](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v0.2.31) | 经典版，历史兼容入口 | 24,244,912 bytes | `fc1778616ee1caab01bd0b556b9fbd029b7016e1f0c898a1ec7478bb71e1f78d` |
+| [v2.0.4](https://github.com/FeiSiPub/TongWenReleases/releases/tag/v2.0.4) | 同文 2 Preview，历史原包 | 163,717,440 bytes | `eb7d87798b89ef88259818f0b98236aedef57a5a3f462ec86fa6f5fea4a7a9c5` |
 
-产品页主推经典版，并保留 Preview 供公开测试。两张卡片均提供 R2 主下载及 GitHub 备用。
-Preview与经典版各显式指定一个已公开的当前版本，不使用跨产品动态`/latest`选包。官网按钮
-统一“下载 · v<完整版本号>”，版本下方展示实际公开Release的北京时间日期。历史版本统一从
-可用的历史Releases访问；过期公开镜像遵循下方保留规则。
-同文 2 会替换 Preview/旧版安装，不能同机并存、不会迁移旧
-工作区。返回旧版前必须先卸载同文 2；Windows Installer 不支持直接降级覆盖。
+同文 3.0.0 的[候选运行 53146707845](https://github.com/FsDiG/TongWen/actions/runs/53146707845)
+对应源码提交 `3ef3089ff87331f7ded212d62615a02fc97121ee`，安装包名为 `TongWen_Installer_v3.0.0.msi`。
+[正式发布](https://github.com/FsDiG/TongWen/actions/runs/53148252231)复用这份原件。普通测试 2,183 项通过、0 失败、6 项跳过。隔离 Windows 的新装、LocalHost 启动与握手、修复及卸载通过。
+本次未验证普通用户交互安装、AutoCAD 实图与 GUI、Studio 接续或在线翻译服务。首次试用请使用图纸副本。
+
+**仅支持全新安装。** 先备份图纸和工作区，关闭相关程序，卸载旧版或其他 3.0.0 测试包。本版不支持直接升级或迁移旧工作区。
+
+[产品页](https://fscad.xyz/products/dwg-translator/)主推同文 3.0.0，保留经典版 0.2.31 历史兼容下载。
+两个入口均指定完整版本号，提供 R2 主下载和 GitHub 备用。发布日期按公开 Release 的北京时间显示。
+下载版本独立于客户端更新策略。保留[同文 3.0 手册](https://fscad.xyz/products/dwg-translator/manual/getting-started/)和
+[同文 2.x 历史帮助](https://fscad.xyz/products/dwg-translator/docs/getting-started/)各自的地址。
+
+## 历史发行记录
+
+经典版 0.2.27 保留原包供回退。0.2.31 发布时未完成真实 AutoCAD GUI、在线翻译服务与安装升级验收。
 
 2.0.1 的业务源码提交为 `d255854b425d133de1ad0ff726e2d2e9d08a4b6b`，内部 candidate run
 [37763677968](https://github.com/FsDiG/TongWen/actions/runs/37763677968) 已完成编译、普通 .NET
@@ -52,7 +56,7 @@ Preview与经典版各显式指定一个已公开的当前版本，不使用跨�
 2.0.2、2.0.1、0.2.27 公网 MSI 已匿名下载并核对摘要；2.0.1 与旧版原资产未替换。
 
 2.0.4的source commit为`597804d1b0d73a4a3d76748645fab362cb01d59b`，candidate run
-[39945726070](https://github.com/FsDiG/TongWen/actions/runs/39945726070)通过本机NUC11编译、
+[39945726070](https://github.com/FsDiG/TongWen/actions/runs/39945726070)完成编译、
 普通测试1087通过/1跳过、Reactor保护与1253项MSI File表审计；ProductName为“同文 2 Preview”、
 ProductVersion为2.0.4、同数值覆盖关闭。publish run
 [39946467421](https://github.com/FsDiG/TongWen/actions/runs/39946467421)发布同一候选，未重新构建。
@@ -87,14 +91,14 @@ publish run [41382558213](https://github.com/FsDiG/TongWen/actions/runs/41382558
 2. 镜像相同 Tag、说明、唯一匹配 MSI 与 SHA256SUMS.txt 到本仓库。
 3. 核对两边资产大小/摘要一致，并确认公开链接可下载、Release 非 Draft/Pre-release。
 4. 上传原 MSI 和校验文件到 R2，验证公网 HEAD、Range、校验文件与完整 SHA256 后更新置顶下载说明。
-5. 源码工作流按`sync_website_policy`选项通知官网（默认true）；官网再次比较 R2 大小和原始校验文件后递增 policy revision、更新 latest/download，原样
-   保留 enforcement、minimum 与 grace 字段，并调用双站静态发布。
+5. 官网下载卡片经独立审核后切换。3.x 发布默认关闭客户端策略同步。仅在另获授权并启用 `sync_website_policy` 时，
+   官网复核公开 Release 和 R2 校验文件，更新版本、下载地址和修订号，保留原强制升级设置，并发布双站。
 6. 部署后核对产品页、帮助和无参数公网 stable JSON。冷缓存探针不能代替最终公开地址验收。
 
 仅已公开的数字 stable `vX.Y.Z` 自动镜像到 R2，内部候选和带后缀的 Beta 不纳入。
-Preview 仍只表达成熟度；客户端当前 GitHub 下载白名单及 `stable.json` 的下载契约不变。
+客户端的 GitHub 下载白名单及 `stable.json` 下载契约不变。
 
-普通 stable 发布只提示更新，不自动下载、执行 MSI 或开启强制升级。当前策略为 revision 10、
+普通 stable 发布只提示更新，不自动下载、执行 MSI 或开启强制升级。2.0.4 发布时的策略为 revision 10、
 latest 2.0.2、`enforcement_enabled=false`、minimum 0.0.0、grace 30 天；关闭时不启动宽限或停用。
 未来开启 30 天普通宽限或 0 天紧急停用，必须取得产品负责人独立授权并提高 revision。
 Beta、Draft、Pre-release 不推进 stable 策略。
@@ -130,7 +134,7 @@ Beta、Draft、Pre-release 不推进 stable 策略。
 ## 核对与维护
 
 ```powershell
-Get-FileHash .\TongWen_Installer_v2.0.2.msi -Algorithm SHA256
+Get-FileHash .\TongWen_Installer_v3.0.0.msi -Algorithm SHA256
 ```
 
 - 每个镜像 Tag 恰好有一份对应版本 MSI 和一份 SHA256SUMS.txt。

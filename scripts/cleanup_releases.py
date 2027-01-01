@@ -116,8 +116,14 @@ def load_config():
         raise CleanupError("Preview validity must be 1..24 hours")
     if type(config["max_deletions_per_run"]) is not int or not 1 <= config["max_deletions_per_run"] <= 5:
         raise CleanupError("Deletion cap must be 1..5 releases")
+    # Allow 3.x for protection only. version() must still reject it for deletion.
+    def protected_tag(tag):
+        return version(tag) is not None or (
+            isinstance(tag, str) and re.fullmatch(r"v3\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", tag) is not None
+        )
+
     for key in ("website_download_tags", "pinned_tags"):
-        if not isinstance(config[key], list) or any(not version(tag) for tag in config[key]):
+        if not isinstance(config[key], list) or not all(map(protected_tag, config[key])):
             raise CleanupError(f"Invalid {key}")
     # New policy channels must be deliberately reviewed in code and configuration.
     if config["required_policy_urls"] != REQUIRED_POLICY_URLS:
